@@ -18,7 +18,7 @@ LAMP_ARC_Y_F = 24
 
 # The main parameter, the rest depend on it
 
-BACK_Y_F = 114 # 114
+BACK_Y_F = 91 # smallest edition: walls 0.8mm per Design Guide, flange margin +7.9
 
 WALL_X = BACK_Y_F / 114 * 171
 WALL_Z = BACK_Y_F
