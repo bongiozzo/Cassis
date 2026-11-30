@@ -94,8 +94,6 @@ LED_D_F = 59
 LED_H_F = 8
 LED_FIT_F = 0.1
 LED_CABLE_W_F = 3        # measured with calipers on the physical kit (2026-11-30)
-LED_CABLE_FIT_F = 0.13
-
 LED_POCKET_D = LED_D_F - LED_FIT_F
 LED_POCKET_Z = LED_H_F + TOL_F
 LED_WINDOW_D = LED_POCKET_D
@@ -116,8 +114,9 @@ LED_PAD_Z = 1.0         # full-circle bottom pad: first slices print a whole
                         # ring, the cable tunnel starts above it and its roof
                         # bridges the 2.87mm notch - no support either way
 LED_CABLE_T_F = 2       # cable thickness - verify with calipers
-
-LED_CABLE_SLOT_W = LED_CABLE_W_F - LED_CABLE_FIT_F
+LED_CABLE_SLOT_W = 4.0  # channel width relaxed to 4mm (cable 3mm); the puck,
+                        # pressing from above, does the retention - no width
+                        # interference needed
 
 FRONT_DOOR_X = BACK_Y_F-DOOR_Y_O*2
 FRONT_DOOR_Z = DOOR_Z+DOOR_O*2
