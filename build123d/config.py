@@ -90,6 +90,36 @@ AXLE_D = HINGE_Y / 10 * 2.6
 DOOR_LATCH_R1 = AXLE_D / 2 + 1 + TOL_F * 2
 DOOR_LATCH_R2 = AXLE_D / 2 + TOL_F * 2
 
+# Bambu LED Lamp Kit-001 (MH001) light puck.
+# Published by Bambu (LED Lamp 001 Design / Assembly Guide):
+#   puck D59 x H8, decided per Moon Lamp note (59mm x 8mm, 3W, USB)
+#   0.1mm interference as positional constraint (pocket press fit)
+#   0.13mm interference for the groove securing the lamp wire
+LED_D_F = 59
+LED_H_F = 8
+LED_FIT_F = 0.1
+LED_CABLE_W_F = 4        # cable outer width - verify with calipers before printing
+LED_CABLE_FIT_F = 0.13
+
+LED_POCKET_D = LED_D_F - LED_FIT_F
+LED_POCKET_Z = LED_H_F + TOL_F
+LED_WINDOW_D = LED_POCKET_D
+
+# Ring seats into the existing D76 bottom hole with the Design Guide 0.2mm
+# tolerance and covers the hole edge with the flange from below.
+LED_RING_O = LAMP_D_F + 10
+LED_RING_T = BOTTOM_T
+LED_RING_Z = LED_RING_T + LED_POCKET_Z
+
+# Screws reuse the existing Navigator bolt pattern of the bottom plate:
+# arc radius LAMP_D_F/2 + LAMP_BOLT_O_F, two holes at +-LAMP_BOLT_O2_F/2
+LED_SCREW_ARC_R = LAMP_D_F / 2 + LAMP_BOLT_O_F
+LED_SCREW_D = LAMP_BOLT_D_F
+LED_SCREW_Y = LAMP_BOLT_O2_F / 2
+LED_SCREW_X = (LED_SCREW_ARC_R**2 - LED_SCREW_Y**2) ** 0.5
+
+LED_CABLE_SLOT_W = LED_CABLE_W_F - LED_CABLE_FIT_F
+
 FRONT_DOOR_X = BACK_Y_F-DOOR_Y_O*2
 FRONT_DOOR_Z = DOOR_Z+DOOR_O*2
 FRONT_DOOR_CENTER_Z_O = WALL_Z/2-DOOR_Z_O-FRONT_DOOR_Z/2

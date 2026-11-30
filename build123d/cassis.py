@@ -18,6 +18,7 @@ part_left = create_left()
 part_right = create_right()
 part_tube = create_tube()
 part_leg = Pos(-EAR_X_O-LEG_X/2,-BOTTOM_Y/2-BOTTOM_T, -LEG_PART_Z) * Rot(0,90, 90) * create_leg()
+part_led_ring = create_lamp_ring()
 # And assembly
 assembly_front = create_front_assembly()
 
@@ -32,5 +33,6 @@ export_stl(part_left,"left.stl")
 export_stl(part_right,"right.stl")
 export_stl(part_tube,"tube.stl")
 export_stl(part_leg,"leg.stl")
+export_stl(part_led_ring,"led_ring.stl")
 export_stl(assembly_front,"front.stl")
 # %%
