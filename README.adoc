@@ -247,63 +247,24 @@ Modeling with Jupiter Notebook and OCP CAD Viewer is the best experience for me:
 image::pic/build123d.gif[]
 
 
-== Adapter for the Bambu LED Lamp Kit-001 (MH001)
+== The Bambu LED Lamp Kit-001 puck goes straight into the bottom
 
-The light source was a parameter from the beginning ("sizes for the mount will be parameters of the project"),
-so replacing the Navigator 93-213 block with the Bambu LED puck took one new part and no changes to the
-existing geometry logic.
+The light source is now a round LED puck (D59 x H8, 3 W, DC 5 V USB, warm
+white). Its seat is not a separate part: over three printed iterations the
+adapter ring shrank until it was obvious that the ring and the bottom hole
+are the same feature. The bottom part now carries a socket boss fused with
+the D76 hole:
 
-The new source is a round LED puck: D59 x H8 mm, 3 W, DC 5 V USB, warm white, 1.5 m cable.
-Every fit constant in `build123d/config.py` is either measured or taken from the published
-https://makerworld.com/en/models/13717-led-lamp-001[Bambu LED Lamp 001 guide]:
+- the puck drops into a D59.2 pocket (published +0.2 mm base-to-wall
+  clearance) and rests on a lip bore (D58) in the floor;
+- nothing holds the puck except geometry: an insert and a push from below;
+- the puck's USB cable curls down through the lip bore - no printed channel
+  at all (the cable is floppy and goes down anyway);
+- light leaves through the remaining D76 well above the puck face.
 
-|===
-|Constant |Value |Source
-
-|LED_D_F
-|59 mm
-|Bambu kit specs (H8 is the puck alone; the 18 mm product figure includes the cable fitting)
-
-|LED_H_F
-|8 mm
-|Bambu kit specs
-
-|LED_FIT_F
-|0.1 mm
-|Design Guide: "0.1 mm interference as a positional constraint"
-
-|LED_CABLE_FIT_F
-|0.13 mm
-|Design Guide: wire groove interference (cable 3 mm, measured)
-
-|LED_BASE_TOL_F
-|0.2 mm
-|Design Guide: base-to-inner-wall clearance
-|===
-
-=== led_ring
-
-One extra part, printed once: a cup with a Ø58.9 press-fit pocket for the puck and a flange that rests
-on the bottom plate from inside the stove. The cup passes down through the existing Ø76 hole, gravity
-is the retention — no fasteners at all. The puck face ends flush with the plate skin so the light is
-not screened by the plate edge, and the cable escapes through a radial chase on the +Y side.
-
-This is the third iteration. The first one copied the screw pattern of the old Navigator block
-(three M2 axes, six auxiliary parameters); the second dodged the former screw pillars with a narrowed
-cup and flange reliefs. KISS/DRY/YAGNI removed both: the pillars in the bottom plate existed only for
-the reused holder, so they went too — the cup now sits right at the hole wall and the bottom plate
-became simpler.
-
-=== Verification
-
-Every iteration is proven by a headless build123d run before it is called done: bounding box on each
-axis, plausible volume, and — the real gate — an intersection volume of exactly 0 against the bottom
-plate (the flange seats on the skin and the cup floats in the hole with a 0.1 mm side clearance).
-
-=== Files and print settings
-
-`led_ring.stl` (new part) and `bottom.stl` (regenerated without the pillars) in the repo root.
-Print in PLA, 0.2 mm layers, no supports (all surfaces are at or above 45°), 2–3 perimeters.
-Assembly: press the cable into the chase, press the puck into the pocket from below, insert the ring
-into the hole from above, route the cable out.
+Iterations, all verified headless (single solid, puck collision exactly 0,
+cable path free) and all corrected from printed-part feedback: v1 screws +
+flange, v3 flange with pillar reliefs, v4 press-fit cup, v5 integrated
+socket. Generated STLs are not committed anymore - `build123d/cassis.py`
+regenerates every part, `scripts` in the agent skill slice them.
 

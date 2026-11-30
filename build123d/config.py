@@ -85,38 +85,22 @@ AXLE_D = HINGE_Y / 10 * 2.6
 DOOR_LATCH_R1 = AXLE_D / 2 + 1 + TOL_F * 2
 DOOR_LATCH_R2 = AXLE_D / 2 + TOL_F * 2
 
-# Bambu LED Lamp Kit-001 (MH001) light puck.
-# Published by Bambu (LED Lamp 001 Design / Assembly Guide):
-#   puck D59 x H8, decided per Moon Lamp note (59mm x 8mm, 3W, USB)
-#   0.1mm interference as positional constraint (pocket press fit)
-#   0.13mm interference for the groove securing the lamp wire
+# Bambu LED Lamp Kit-001 (MH001) puck, D59 x H8 (59mm x 8mm per Bambu kit /
+# Moon Lamp specs; 3W, DC 5V USB, 1.5m cable). The puck seat is integrated
+# directly into the bottom part: a boss under the plate fuses with the D76
+# hole, the puck drops into the pocket (+0.2mm clearance, the published
+# base-to-wall tolerance) and rests on the lip; the puck's USB cable curls
+# down through the lip bore - no channel at all.
 LED_D_F = 59
 LED_H_F = 8
-LED_FIT_F = 0.1
-LED_CABLE_W_F = 3        # measured with calipers on the physical kit (2026-11-30)
-LED_POCKET_D = LED_D_F - LED_FIT_F
+LED_BASE_TOL_F = 0.2
+LED_POCKET_D = LED_D_F + LED_BASE_TOL_F
 LED_POCKET_Z = LED_H_F + TOL_F
-LED_WINDOW_D = LED_POCKET_D
-
-# Ring v4, after real-world feedback on the printed v3:
-#   - no flange: the cup press-fits into the D76 hole (0.1mm interference,
-#     the same published constant as the puck pocket)
-#   - puck seat: 2mm bottom lip with ID 58 stops the puck falling through;
-#     removal is a push from below through the plate hole
-#   - cable runs in a groove cut at the pocket-floor level, below the puck,
-#     and escapes through the cup wall there (v3 side slot was blocked by
-#     the puck itself)
-LED_BASE_TOL_F = 0.2    # published: pocket clearance (puck drops in)
-LED_CUP_D = LAMP_D_F + LED_FIT_F
+LED_BOSS_D = LAMP_D_F + 0.4   # 0.2/side overlap into the hole wall: fuses
+                              # the boss with the plate into a single solid
 LED_LIP_ID = LED_D_F - 1.0
-LED_LIP_Z = 3.0
-LED_PAD_Z = 1.0         # full-circle bottom pad: first slices print a whole
-                        # ring, the cable tunnel starts above it and its roof
-                        # bridges the 2.87mm notch - no support either way
-LED_CABLE_T_F = 2       # cable thickness - verify with calipers
-LED_CABLE_SLOT_W = 4.0  # channel width relaxed to 4mm (cable 3mm); the puck,
-                        # pressing from above, does the retention - no width
-                        # interference needed
+LED_LIP_Z = 2.0
+LED_SOCKET_Z = LED_POCKET_Z + LED_LIP_Z
 
 FRONT_DOOR_X = BACK_Y_F-DOOR_Y_O*2
 FRONT_DOOR_Z = DOOR_Z+DOOR_O*2

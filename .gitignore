@@ -3,3 +3,7 @@ __pycache__
 
 # headless render artifacts (temporary images)
 out/
+
+# generated artifacts - regenerate from build123d sources
+*.stl
+!cassis.3mf

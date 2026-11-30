@@ -35,6 +35,19 @@ def create_bottom() -> Part:
     sk_holes = Sketch() + Pos(0, 0) * Circle(LAMP_D_F/2)
     part_bottom -= extrude(sk_holes, BOTTOM_Z)
 
+    # Lamp socket: boss fused with the D76 hole; puck rests on the lip and
+    # its cable curls down through the bore.
+    part_bottom += extrude(
+        Plane.XY.offset(-LED_SOCKET_Z) * Circle(LED_BOSS_D / 2), LED_SOCKET_Z
+    )
+    part_bottom -= extrude(
+        Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_POCKET_D / 2), LED_POCKET_Z
+    )
+    part_bottom -= extrude(
+        Plane.XY.offset(-LED_SOCKET_Z) * Circle(LED_LIP_ID / 2),
+        LED_SOCKET_Z - LED_POCKET_Z,
+    )
+
     second_arc_x = LAMP_ARC_Y_F / 2
     second_arc_r = LAMP_D2_F / 2
     second_arc_y = sqrt(second_arc_r**2 - second_arc_x**2)
@@ -89,37 +102,6 @@ def create_tube() -> Part:
 
     part_tube.label = "Tube"
     return Pos(-TUBE_X_O,0,TUBE_Z_O) * part_tube
-
-def create_lamp_ring() -> Part:
-
-    # Local frame: z=0 is the cup top = puck face = the plate inner skin when
-    # the cup is pressed into the D76 hole from below. The bed face for
-    # printing is the bottom lip ring (flat annulus, no support, no brim).
-    part_ring = extrude(
-        Plane.XY.offset(-(LED_POCKET_Z + LED_LIP_Z)) * Circle(LED_CUP_D / 2),
-        LED_POCKET_Z + LED_LIP_Z,
-    )
-    part_ring -= extrude(
-        Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_POCKET_D / 2), LED_POCKET_Z
-    )
-    part_ring -= extrude(
-        Plane.XY.offset(-(LED_POCKET_Z + LED_LIP_Z)) * Circle(LED_LIP_ID / 2),
-        LED_LIP_Z,
-    )
-
-    # full-circle bottom pad: the tunnel starts LED_PAD_Z above the bed
-
-    # Cable groove through the lip at pocket-floor level: the cable enters
-    # from outside, lies below the puck edge and the puck presses it in place.
-    slot_len = LED_CUP_D / 2 - (LED_POCKET_D - 4) / 2 + 1
-    sk_slot = Plane.XY.offset(-(LED_POCKET_Z + LED_LIP_Z) + LED_PAD_Z) * (
-        Pos((LED_POCKET_D - 4) / 2, 0)
-        * Rectangle(slot_len, LED_CABLE_SLOT_W, align=(Align.MIN, Align.CENTER))
-    )
-    part_ring -= extrude(sk_slot, LED_LIP_Z - LED_PAD_Z)
-
-    part_ring.label = "LedRing"
-    return Pos(0, 0, -BOTTOM_Z_O + BOTTOM_Z) * part_ring
 
 def create_leg() -> Part:
 
