@@ -1,2 +1,5 @@
 /.DS_Store
 __pycache__
+
+# headless render artifacts (temporary images)
+out/
