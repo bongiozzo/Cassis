@@ -102,27 +102,35 @@ def create_tube() -> Part:
 
 def create_lamp_ring() -> Part:
 
-    # Flange seats against the bottom plate from below and covers the D76 hole
-    # edge; the puck presses up into the pocket, face flush with the ring top.
-    part_ring = extrude(Circle(LED_RING_O / 2), LED_RING_Z)
+    # No fasteners. Local frame: z=0 is the flange bottom, level with the
+    # bottom plate skin; the puck face ends flush with that plane.
+    part_ring = extrude(
+        Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_CUP_R), LED_POCKET_Z
+    )
+    part_ring += extrude(
+        Circle(LED_FLANGE_D / 2) - Circle(LED_CUP_R), LED_FLANGE_T
+    )
     part_ring -= extrude(
-        Plane.XY.offset(LED_RING_T) * Circle(LED_POCKET_D / 2), LED_POCKET_Z
+        Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_POCKET_D / 2), LED_POCKET_Z
     )
 
-    holes = Locations((-LED_SCREW_ARC_R, 0), (LED_SCREW_X, LED_SCREW_Y), (LED_SCREW_X, -LED_SCREW_Y))
-    sk_screws = Sketch() + [loc * Circle(LED_SCREW_D / 2) for loc in holes]
-    part_ring -= extrude(sk_screws, LED_RING_Z)
+    # Reliefs over the three Navigator screw pillars of the bottom plate
+    pillars = Locations(
+        (-LED_PILLAR_ARC_R, 0), (LED_PILLAR_X, LED_PILLAR_Y), (LED_PILLAR_X, -LED_PILLAR_Y)
+    )
+    sk_relief = Sketch() + [loc * Circle(LED_PILLAR_R + TOL_F) for loc in pillars]
+    part_ring -= extrude(sk_relief, LED_FLANGE_T)
 
     # Cable chase from the pocket side wall, +Y side (away from the tube and the door)
-    slot_len = LED_RING_O / 2 - (LED_WINDOW_D - 4) / 2
-    sk_slot = Plane.XY.offset(LED_RING_T + LED_H_F / 2) * (
+    slot_len = LED_CUP_R - (LED_WINDOW_D - 4) / 2 + 1
+    sk_slot = Plane.XY.offset(-LED_H_F + 1) * (
         Pos((LED_WINDOW_D - 4) / 2, 0)
         * Rectangle(slot_len, LED_CABLE_SLOT_W, align=(Align.MIN, Align.CENTER))
     )
-    part_ring -= extrude(sk_slot, LED_RING_Z - (LED_RING_T + LED_H_F / 2))
+    part_ring -= extrude(sk_slot, LED_H_F - 1.5)
 
     part_ring.label = "LedRing"
-    return Pos(0, 0, -BOTTOM_Z_O - LED_RING_Z) * part_ring
+    return Pos(0, 0, -BOTTOM_Z_O + BOTTOM_T) * part_ring
 
 def create_leg() -> Part:
 

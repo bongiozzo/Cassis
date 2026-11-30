@@ -105,18 +105,20 @@ LED_POCKET_D = LED_D_F - LED_FIT_F
 LED_POCKET_Z = LED_H_F + TOL_F
 LED_WINDOW_D = LED_POCKET_D
 
-# Ring seats into the existing D76 bottom hole with the Design Guide 0.2mm
-# tolerance and covers the hole edge with the flange from below.
-LED_RING_O = LAMP_D_F + 10
-LED_RING_T = BOTTOM_T
-LED_RING_Z = LED_RING_T + LED_POCKET_Z
-
-# Screws reuse the existing Navigator bolt pattern of the bottom plate:
-# arc radius LAMP_D_F/2 + LAMP_BOLT_O_F, two holes at +-LAMP_BOLT_O2_F/2
-LED_SCREW_ARC_R = LAMP_D_F / 2 + LAMP_BOLT_O_F
-LED_SCREW_D = LAMP_BOLT_D_F
-LED_SCREW_Y = LAMP_BOLT_O2_F / 2
-LED_SCREW_X = (LED_SCREW_ARC_R**2 - LED_SCREW_Y**2) ** 0.5
+# Ring, no fasteners: the flange rests on the bottom plate skin from inside
+# the stove, the cup passes down through the existing D76 hole; gravity is
+# the retention. The Navigator screw pillars of create_bottom (D11 towers on
+# the LAMP bolt arc, inner reach r = LAMP/2+BOLT_O - BOLT_D2 = 35) must not
+# be touched, so the cup clears them and the flange gets three reliefs.
+LED_BASE_TOL_F = 0.2
+LED_PILLAR_ARC_R = LAMP_D_F / 2 + LAMP_BOLT_O_F
+LED_PILLAR_R = LAMP_BOLT_D2_F
+LED_CUP_R = LED_PILLAR_ARC_R - LED_PILLAR_R - LED_BASE_TOL_F
+LED_CUP_D = 2 * LED_CUP_R
+LED_FLANGE_D = LAMP_D_F + 4
+LED_FLANGE_T = BOTTOM_T
+LED_PILLAR_Y = LAMP_BOLT_O2_F / 2
+LED_PILLAR_X = (LED_PILLAR_ARC_R**2 - LED_PILLAR_Y**2) ** 0.5
 
 LED_CABLE_SLOT_W = LED_CABLE_W_F - LED_CABLE_FIT_F
 
