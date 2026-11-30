@@ -100,13 +100,19 @@ LED_POCKET_D = LED_D_F - LED_FIT_F
 LED_POCKET_Z = LED_H_F + TOL_F
 LED_WINDOW_D = LED_POCKET_D
 
-# Ring, no fasteners: the flange rests on the bottom plate skin from inside
-# the stove, the cup passes down through the existing D76 hole with the
-# Design Guide 0.2mm base-to-inner-wall clearance; gravity is the retention.
-LED_BASE_TOL_F = 0.2
-LED_CUP_D = LAMP_D_F - LED_BASE_TOL_F
-LED_FLANGE_D = LAMP_D_F + 4
-LED_FLANGE_T = BOTTOM_T
+# Ring v4, after real-world feedback on the printed v3:
+#   - no flange: the cup press-fits into the D76 hole (0.1mm interference,
+#     the same published constant as the puck pocket)
+#   - puck seat: 2mm bottom lip with ID 58 stops the puck falling through;
+#     removal is a push from below through the plate hole
+#   - cable runs in a groove cut at the pocket-floor level, below the puck,
+#     and escapes through the cup wall there (v3 side slot was blocked by
+#     the puck itself)
+LED_BASE_TOL_F = 0.2    # published: pocket clearance (puck drops in)
+LED_CUP_D = LAMP_D_F + LED_FIT_F
+LED_LIP_ID = LED_D_F - 1.0
+LED_LIP_Z = 2.0
+LED_CABLE_T_F = 2       # cable thickness - verify with calipers
 
 LED_CABLE_SLOT_W = LED_CABLE_W_F - LED_CABLE_FIT_F
 
