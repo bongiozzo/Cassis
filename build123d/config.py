@@ -111,7 +111,10 @@ LED_WINDOW_D = LED_POCKET_D
 LED_BASE_TOL_F = 0.2    # published: pocket clearance (puck drops in)
 LED_CUP_D = LAMP_D_F + LED_FIT_F
 LED_LIP_ID = LED_D_F - 1.0
-LED_LIP_Z = 2.0
+LED_LIP_Z = 3.0
+LED_PAD_Z = 1.0         # full-circle bottom pad: first slices print a whole
+                        # ring, the cable tunnel starts above it and its roof
+                        # bridges the 2.87mm notch - no support either way
 LED_CABLE_T_F = 2       # cable thickness - verify with calipers
 
 LED_CABLE_SLOT_W = LED_CABLE_W_F - LED_CABLE_FIT_F

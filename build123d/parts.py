@@ -107,14 +107,16 @@ def create_lamp_ring() -> Part:
         LED_LIP_Z,
     )
 
+    # full-circle bottom pad: the tunnel starts LED_PAD_Z above the bed
+
     # Cable groove through the lip at pocket-floor level: the cable enters
     # from outside, lies below the puck edge and the puck presses it in place.
     slot_len = LED_CUP_D / 2 - (LED_POCKET_D - 4) / 2 + 1
-    sk_slot = Plane.XY.offset(-(LED_POCKET_Z + LED_LIP_Z)) * (
+    sk_slot = Plane.XY.offset(-(LED_POCKET_Z + LED_LIP_Z) + LED_PAD_Z) * (
         Pos((LED_POCKET_D - 4) / 2, 0)
         * Rectangle(slot_len, LED_CABLE_SLOT_W, align=(Align.MIN, Align.CENTER))
     )
-    part_ring -= extrude(sk_slot, LED_LIP_Z)
+    part_ring -= extrude(sk_slot, LED_LIP_Z - LED_PAD_Z)
 
     part_ring.label = "LedRing"
     return Pos(0, 0, -BOTTOM_Z_O + BOTTOM_Z) * part_ring
