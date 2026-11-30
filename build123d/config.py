@@ -13,8 +13,6 @@
 TOL_F = 0.05
 
 LAMP_D_F = 76
-LAMP_D2_F = 85
-LAMP_ARC_Y_F = 24
 
 # The main parameter, the rest depend on it
 

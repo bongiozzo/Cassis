@@ -1,4 +1,3 @@
-from math import sqrt
 from build123d import *
 from config import *
 
@@ -47,18 +46,6 @@ def create_bottom() -> Part:
         Plane.XY.offset(-LED_SOCKET_Z) * Circle(LED_LIP_ID / 2),
         LED_SOCKET_Z - LED_POCKET_Z,
     )
-
-    second_arc_x = LAMP_ARC_Y_F / 2
-    second_arc_r = LAMP_D2_F / 2
-    second_arc_y = sqrt(second_arc_r**2 - second_arc_x**2)
-
-    l1 = Line((-second_arc_x, 0), (-second_arc_x, second_arc_y))
-    l2 = Line((second_arc_x, second_arc_y), (second_arc_x, 0))
-    l_arc = ThreePointArc((l1 @ 1, (0, second_arc_r), l2 @ 0))
-    ln = Curve() + [l1, l_arc, l2]
-    ln += mirror(ln, Plane.XZ)
-    sk_holes = make_face(ln)
-    part_bottom -= extrude(sk_holes, BOTTOM_Z)
 
     part_bottom.label = "Bottom"
     return Pos(0,0,-BOTTOM_Z_O) * part_bottom
