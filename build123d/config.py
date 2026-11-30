@@ -98,7 +98,7 @@ DOOR_LATCH_R2 = AXLE_D / 2 + TOL_F * 2
 LED_D_F = 59
 LED_H_F = 8
 LED_FIT_F = 0.1
-LED_CABLE_W_F = 4        # cable outer width - verify with calipers before printing
+LED_CABLE_W_F = 3        # measured with calipers on the physical kit (2026-11-30)
 LED_CABLE_FIT_F = 0.13
 
 LED_POCKET_D = LED_D_F - LED_FIT_F
