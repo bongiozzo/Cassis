@@ -32,17 +32,7 @@ def create_bottom() -> Part:
 
     part_bottom = create_base(BOTTOM_Z)
 
-    bolts_arc_center_x = BOTTOM_X/2-LAMP_DOOR_O
-    bolts_arc_r = LAMP_D_F/2+LAMP_BOLT_O_F
-    bolt1_y = LAMP_BOLT_O2_F/2
-    bolt1_x = sqrt(bolts_arc_r**2 - bolt1_y**2)
-
-    holes = Locations((-bolts_arc_r,0),(bolt1_x, bolt1_y),(bolt1_x, -bolt1_y))
-    sk_bolts1 = Sketch() + [loc * Circle(LAMP_BOLT_D2_F/2*2) for loc in holes]
-    sk_bolts2 = Sketch() + [loc * Circle(LAMP_BOLT_D2_F/2) for loc in holes]
-    part_bottom += extrude(sk_bolts1, BOTTOM_Z)
-    part_bottom -= extrude(sk_bolts2, LAMP_BOLT_Z_F)
-    sk_holes = Sketch() + Pos(bolts_arc_center_x, 0) * Circle(LAMP_D_F/2) + [loc * Circle(LAMP_BOLT_D_F/2) for loc in holes]
+    sk_holes = Sketch() + Pos(0, 0) * Circle(LAMP_D_F/2)
     part_bottom -= extrude(sk_holes, BOTTOM_Z)
 
     second_arc_x = LAMP_ARC_Y_F / 2
@@ -105,24 +95,17 @@ def create_lamp_ring() -> Part:
     # No fasteners. Local frame: z=0 is the flange bottom, level with the
     # bottom plate skin; the puck face ends flush with that plane.
     part_ring = extrude(
-        Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_CUP_R), LED_POCKET_Z
+        Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_CUP_D / 2), LED_POCKET_Z
     )
     part_ring += extrude(
-        Circle(LED_FLANGE_D / 2) - Circle(LED_CUP_R), LED_FLANGE_T
+        Circle(LED_FLANGE_D / 2) - Circle(LED_CUP_D / 2), LED_FLANGE_T
     )
     part_ring -= extrude(
         Plane.XY.offset(-LED_POCKET_Z) * Circle(LED_POCKET_D / 2), LED_POCKET_Z
     )
 
-    # Reliefs over the three Navigator screw pillars of the bottom plate
-    pillars = Locations(
-        (-LED_PILLAR_ARC_R, 0), (LED_PILLAR_X, LED_PILLAR_Y), (LED_PILLAR_X, -LED_PILLAR_Y)
-    )
-    sk_relief = Sketch() + [loc * Circle(LED_PILLAR_R + TOL_F) for loc in pillars]
-    part_ring -= extrude(sk_relief, LED_FLANGE_T)
-
     # Cable chase from the pocket side wall, +Y side (away from the tube and the door)
-    slot_len = LED_CUP_R - (LED_WINDOW_D - 4) / 2 + 1
+    slot_len = LED_CUP_D / 2 - (LED_WINDOW_D - 4) / 2 + 1
     sk_slot = Plane.XY.offset(-LED_H_F + 1) * (
         Pos((LED_WINDOW_D - 4) / 2, 0)
         * Rectangle(slot_len, LED_CABLE_SLOT_W, align=(Align.MIN, Align.CENTER))
