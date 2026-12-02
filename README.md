@@ -24,6 +24,12 @@ form of a winter tent stove. I'm new to 3D modeling, so the goal of the
 project is to try, feel, and understand different modeling techniques —
 not to ship a product.
 
+![proto1](pic/proto1.png)
+
+*These photos were used as inspiration*
+
+![proto2](pic/proto2.png)
+
 The design is elementary and easily imagined even without modeling
 experience: a bottom carrying the battery and light block, a matching
 top with a chimney hole, solid side walls, the most interesting front
